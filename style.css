@@ -1,0 +1,842 @@
+/* =========================================================
+   VARIABLES DE COULEURS ET DE STYLE
+   Toutes les couleurs du site sont regroupées ici :
+   tu peux changer l'ambiance du site en modifiant ces lignes.
+   ========================================================= */
+:root {
+  /* MODIFIE ICI : Couleur foncée principale (en-tête, bannière, pied de page) */
+  --couleur-foncee: #0F172A;
+  --couleur-foncee-claire: #1E293B;
+
+  /* MODIFIE ICI : Couleur vive d'accent (boutons, icônes, étiquettes) */
+  --couleur-vive: #3B82F6;
+  --couleur-vive-foncee: #2563EB;
+  --couleur-vive-survol: #1D4ED8;
+  --couleur-vive-pale: #EFF6FF;
+
+  /* MODIFIE ICI : Couleur du bouton WhatsApp */
+  --couleur-whatsapp: #15803D;
+  --couleur-whatsapp-survol: #166534;
+
+  /* MODIFIE ICI : Couleurs des fonds et des textes */
+  --couleur-fond: #FFFFFF;
+  --couleur-fond-alt: #F1F5F9;
+  --couleur-bordure: #E2E8F0;
+  --couleur-texte: #1E293B;
+  --couleur-texte-doux: #475569;
+  --couleur-blanc: #FFFFFF;
+
+  /* Couleurs de la mention d'exemple dans la section Avis */
+  --couleur-alerte-fond: #FEF3C7;
+  --couleur-alerte-texte: #92400E;
+
+  /* Dimensions, arrondis et ombres */
+  --hauteur-entete: 72px;
+  --largeur-max: 1120px;
+  --rayon: 14px;
+  --ombre-douce: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --ombre-forte: 0 18px 36px rgba(15, 23, 42, 0.14);
+  --transition: 0.25s ease;
+}
+
+/* =========================================================
+   RÉGLAGES DE BASE (RESET SIMPLE)
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Défilement fluide quand on clique sur un lien du menu */
+  scroll-behavior: smooth;
+  /* Évite que les titres soient cachés derrière le menu fixe */
+  scroll-padding-top: var(--hauteur-entete);
+}
+
+body {
+  /* MODIFIE ICI : Police de caractères (polices système rapides, 100 % hors ligne) */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Contour visible pour la navigation au clavier (accessibilité) */
+:focus-visible {
+  outline: 3px solid var(--couleur-vive);
+  outline-offset: 3px;
+}
+
+/* Conteneur qui centre le contenu et laisse des marges sur les côtés */
+.conteneur {
+  width: min(100% - 2.5rem, var(--largeur-max));
+  margin-inline: auto;
+}
+
+/* =========================================================
+   EN-TÊTE ET MENU FIXE
+   ========================================================= */
+.entete {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--hauteur-entete);
+  background-color: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 1000;
+}
+
+.entete-contenu {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--couleur-blanc);
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.logo strong {
+  color: var(--couleur-vive);
+  font-weight: 700;
+}
+
+.logo-icone {
+  color: var(--couleur-vive);
+  flex-shrink: 0;
+}
+
+/* Liens du menu sur ordinateur */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.menu a {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.menu a:hover {
+  color: var(--couleur-vive);
+}
+
+.menu .menu-cta {
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background-color: var(--couleur-vive-foncee);
+  color: var(--couleur-blanc);
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.menu .menu-cta:hover {
+  background-color: var(--couleur-vive-survol);
+  color: var(--couleur-blanc);
+  transform: translateY(-1px);
+}
+
+/* Bouton hamburger (caché sur ordinateur, visible sur téléphone) */
+.btn-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-menu .barre {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--couleur-blanc);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Animation du bouton hamburger quand le menu est ouvert (forme de croix) */
+.btn-menu.actif .barre:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.btn-menu.actif .barre:nth-child(2) {
+  opacity: 0;
+}
+
+.btn-menu.actif .barre:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================================
+   1. BANNIÈRE D'ACCUEIL (FOND EN DÉGRADÉ CSS, SANS IMAGE EXTERNE)
+   ========================================================= */
+.banniere {
+  padding: calc(var(--hauteur-entete) + 5rem) 0 5.5rem;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.28), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(59, 130, 246, 0.16), transparent 40%),
+    linear-gradient(145deg, var(--couleur-foncee) 0%, var(--couleur-foncee-claire) 100%);
+  color: var(--couleur-blanc);
+  text-align: center;
+}
+
+.banniere-contenu {
+  max-width: 780px;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background-color: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  color: #BFDBFE;
+}
+
+.banniere h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.1rem;
+}
+
+.slogan {
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  font-weight: 500;
+  color: #E2E8F0;
+  margin-bottom: 0.85rem;
+}
+
+.banniere-sous-texte {
+  max-width: 620px;
+  margin: 0 auto 2.2rem;
+  color: #CBD5E1;
+  font-size: 1rem;
+}
+
+/* Boutons d'action de la bannière */
+.banniere-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.7rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.btn-principal {
+  background-color: var(--couleur-vive-foncee);
+  color: var(--couleur-blanc);
+}
+
+.btn-principal:hover {
+  background-color: var(--couleur-vive-survol);
+}
+
+.btn-whatsapp {
+  background-color: var(--couleur-whatsapp);
+  color: var(--couleur-blanc);
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--couleur-whatsapp-survol);
+}
+
+/* =========================================================
+   SECTIONS GÉNÉRALES
+   ========================================================= */
+.section {
+  padding: 5rem 0;
+  background-color: var(--couleur-fond);
+}
+
+.section-alt {
+  background-color: var(--couleur-fond-alt);
+}
+
+.section-entete {
+  max-width: 650px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.etiquette {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--couleur-vive-foncee);
+}
+
+.section h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  line-height: 1.2;
+  color: var(--couleur-foncee);
+  margin-bottom: 0.75rem;
+}
+
+.section-sous-titre {
+  color: var(--couleur-texte-doux);
+  font-size: 1.02rem;
+}
+
+/* Animation d'apparition douce au défilement (pilotée par script.js) */
+.apparition {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.apparition.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   2. À PROPOS
+   ========================================================= */
+.grille-apropos {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) 1fr;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.apropos-visuel {
+  display: flex;
+  justify-content: center;
+}
+
+.cadre-photo-placeholder {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  background: linear-gradient(155deg, var(--couleur-foncee) 0%, var(--couleur-vive-foncee) 100%);
+  color: var(--couleur-blanc);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  box-shadow: var(--ombre-forte);
+}
+
+.cadre-photo-placeholder span {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.cadre-photo-placeholder small {
+  color: #DBEAFE;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* Style appliqué automatiquement quand tu ajouteras images/portrait.jpg */
+.photo-profil {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: var(--ombre-forte);
+}
+
+.apropos-texte p {
+  color: var(--couleur-texte-doux);
+  margin-bottom: 1rem;
+  font-size: 1.03rem;
+}
+
+.liste-infos-rapides {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.liste-infos-rapides li {
+  background-color: var(--couleur-vive-pale);
+  border: 1px solid #BFDBFE;
+  color: var(--couleur-foncee);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+}
+
+/* =========================================================
+   3 & 4. GRILLE DE CARTES (SERVICES, ATOUTS, AVIS)
+   ========================================================= */
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.carte {
+  background-color: var(--couleur-blanc);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--ombre-douce);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.carte:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre-forte);
+  border-color: #BFDBFE;
+}
+
+.carte-icone {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background-color: var(--couleur-foncee);
+  color: var(--couleur-blanc);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.carte-icone-claire {
+  background-color: var(--couleur-vive-pale);
+  color: var(--couleur-vive-foncee);
+}
+
+.carte-icone-whatsapp {
+  background-color: var(--couleur-whatsapp);
+  color: var(--couleur-blanc);
+}
+
+.carte h3 {
+  font-size: 1.2rem;
+  color: var(--couleur-foncee);
+  margin-bottom: 0.35rem;
+}
+
+.service-en {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--couleur-vive-foncee);
+  margin-bottom: 0.8rem;
+}
+
+.carte p {
+  color: var(--couleur-texte-doux);
+}
+
+/* =========================================================
+   3b. PROJETS RÉALISÉS (PORTFOLIO)
+   ========================================================= */
+.carte-projet {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.projet-apercu {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--couleur-blanc);
+  font-size: 0.85rem;
+  font-weight: 500;
+  position: relative;
+}
+
+/* Dégradés différents par type de projet (aucune image externe) */
+.projet-apercu-web {
+  background: linear-gradient(135deg, var(--couleur-foncee) 0%, var(--couleur-vive-foncee) 100%);
+}
+
+.projet-apercu-marketing {
+  background: linear-gradient(135deg, #1E293B 0%, #0EA5E9 100%);
+}
+
+.projet-apercu-contenu {
+  background: linear-gradient(135deg, #0F172A 0%, #4F46E5 100%);
+}
+
+/* Style appliqué automatiquement quand tu ajouteras tes captures d'écran */
+.projet-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.projet-contenu {
+  padding: 1.5rem 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.projet-categorie {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--couleur-vive-foncee);
+  margin-bottom: 0.45rem;
+}
+
+.projet-contenu h3 {
+  margin-bottom: 0.6rem;
+}
+
+.projet-contenu > p:not(.projet-categorie) {
+  flex-grow: 1;
+  margin-bottom: 1.1rem;
+}
+
+.projet-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.projet-tags li {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--couleur-vive-pale);
+  color: var(--couleur-foncee);
+  border: 1px solid #BFDBFE;
+}
+
+.projet-lien {
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--couleur-vive-foncee);
+  transition: color var(--transition), transform var(--transition);
+}
+
+.projet-lien:hover {
+  color: var(--couleur-vive-survol);
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   5. AVIS CLIENTS
+   ========================================================= */
+.carte-avis {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mention-exemple {
+  align-self: flex-start;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: var(--couleur-alerte-fond);
+  color: var(--couleur-alerte-texte);
+}
+
+.carte-avis blockquote {
+  color: var(--couleur-texte);
+  font-style: italic;
+  flex-grow: 1;
+}
+
+.avis-auteur {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--couleur-foncee);
+}
+
+/* =========================================================
+   6. CONTACT
+   ========================================================= */
+.grille-contact {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.carte-contact {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.carte-contact h3 {
+  margin-bottom: 0.45rem;
+}
+
+.carte-contact p {
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.horaires {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--couleur-texte-doux);
+}
+
+/* =========================================================
+   7. PIED DE PAGE
+   ========================================================= */
+.pied {
+  background-color: var(--couleur-foncee);
+  color: #CBD5E1;
+  padding: 3rem 0 2.5rem;
+}
+
+.pied-contenu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.pied-nom {
+  color: var(--couleur-blanc);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.pied-desc {
+  font-size: 0.9rem;
+  color: #94A3B8;
+}
+
+.reseaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.reseaux a {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--couleur-blanc);
+  font-size: 0.9rem;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.reseaux a:hover {
+  background-color: var(--couleur-vive-foncee);
+  border-color: var(--couleur-vive-foncee);
+}
+
+.copyright {
+  width: 100%;
+  text-align: center;
+  padding-top: 1.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.88rem;
+  color: #94A3B8;
+}
+
+/* =========================================================
+   BOUTON « RETOUR EN HAUT »
+   ========================================================= */
+.btn-haut {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--couleur-vive-foncee);
+  color: var(--couleur-blanc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--ombre-forte);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity var(--transition), transform var(--transition), background-color var(--transition);
+  z-index: 900;
+}
+
+.btn-haut.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.btn-haut:hover {
+  background-color: var(--couleur-vive-survol);
+}
+
+/* =========================================================
+   ADAPTATION TABLETTE ET TÉLÉPHONE (RESPONSIVE)
+   ========================================================= */
+@media (max-width: 960px) {
+  .grille-apropos {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2.25rem;
+  }
+
+  .liste-infos-rapides {
+    justify-content: center;
+  }
+
+  .grille-cartes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grille-contact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  /* Affichage du bouton hamburger et menu déroulant mobile */
+  .btn-menu {
+    display: flex;
+  }
+
+  .menu {
+    position: fixed;
+    top: var(--hauteur-entete);
+    left: 0;
+    right: 0;
+    background-color: var(--couleur-foncee);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.75rem 1.25rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--transition), opacity var(--transition);
+  }
+
+  .menu.ouvert {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .menu a {
+    padding: 0.9rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+
+  .menu .menu-cta {
+    margin-top: 0.75rem;
+    border-bottom: none;
+  }
+
+  .banniere {
+    padding: calc(var(--hauteur-entete) + 3.5rem) 0 4rem;
+  }
+
+  .section {
+    padding: 3.75rem 0;
+  }
+
+  .grille-cartes,
+  .grille-contact {
+    grid-template-columns: 1fr;
+  }
+
+  .pied-contenu {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .reseaux {
+    justify-content: center;
+  }
+}
+
+/* Respecte les réglages des personnes sensibles aux animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .apparition {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
